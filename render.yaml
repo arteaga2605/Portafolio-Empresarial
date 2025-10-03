@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: empresa-portafolio
+    env: node
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    branch: main
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NEXT_PUBLIC_VERCEL_URL
+        value: https://empresa-portafolio.onrender.com
+    healthCheckPath: /api/health
+    autoDeploy: true
+    buildFilter:
+      paths:
+        - package.json
+        - package-lock.json
+        - next.config.js
+        - tailwind.config.js
+        - postcss.config.js
+        - app/**
+        - components/**
+        - data/**
+        - public/**
